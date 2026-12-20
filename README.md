@@ -1,6 +1,6 @@
 # k-async-singleflight
 
-K0153 · 合并相同请求 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0153 · 合并相同请求 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 同键并发请求合并器(singleflight)，首个请求者成为执行领导者，同键并发到达者自动合并为等待者，完成后释放槽位。
 
@@ -11,7 +11,7 @@ K0153 · 合并相同请求 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import async_singleflight;`：
 
 ```sh
-k add kense-labs/k-async-singleflight --version "^0.1.0"
+k add kense-labs/k-async-singleflight --version "^0.1.1"
 k lock
 k audit
 ```

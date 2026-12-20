@@ -1,4 +1,4 @@
-namespace core;
+namespace async_singleflight_core;
 import std;
 
 fn find_key(keys: i64[16], active: bool[16], cap: i64, key: i64) -> i64 {

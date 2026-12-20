@@ -1,6 +1,6 @@
 namespace async_singleflight;
 import std;
-import .internal.core;
+import .internal.async_singleflight_core;
 
 struct FlightJoin {
     slot:      i64  = -1,
@@ -25,13 +25,13 @@ fn singleflight_diagnostic(rc: i64) -> const u8[:] {
 fn join_request(sf: SingleFlight&, key: i64, out: FlightJoin&) -> i64 {
     out = FlightJoin { .. };
     if key <= 0 || sf.cap < 1 || sf.cap > 16 { return 1; }
-    let idx = core::find_key(sf.keys, sf.active, sf.cap, key);
+    let idx = async_singleflight_core::find_key(sf.keys, sf.active, sf.cap, key);
     if idx >= 0 {
         sf.waiters[idx] += 1;
         out = FlightJoin { slot: idx, is_leader: false, waiters: sf.waiters[idx] };
         return 0;
     }
-    let free = core::find_slot(sf.active, sf.cap);
+    let free = async_singleflight_core::find_slot(sf.active, sf.cap);
     if free < 0 { return 2; }
     sf.active[free] = true;
     sf.keys[free] = key;
@@ -43,7 +43,7 @@ fn join_request(sf: SingleFlight&, key: i64, out: FlightJoin&) -> i64 {
 
 fn complete_request(sf: SingleFlight&, key: i64, resolved_waiters: i64&) -> i64 {
     resolved_waiters = 0;
-    let idx = core::find_key(sf.keys, sf.active, sf.cap, key);
+    let idx = async_singleflight_core::find_key(sf.keys, sf.active, sf.cap, key);
     if idx < 0 { return 1; }
     resolved_waiters = sf.waiters[idx];
     sf.active[idx] = false;

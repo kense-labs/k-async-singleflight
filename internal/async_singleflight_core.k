@@ -1,16 +1,16 @@
 namespace async_singleflight_core;
 import std;
 
-fn find_key(keys: i64[16], active: bool[16], cap: i64, key: i64) -> i64 {
+inline fn find_key(keys: const i64[16]&, active: const bool[16]&, cap: i64, key: i64) -> i64 {
     for i in cap {
-        if active[i] && keys[i] == key { return i; }
+        if active[(i) & 15] && keys[(i) & 15] == key { return i; }
     }
     return -1;
 }
 
-fn find_slot(active: bool[16], cap: i64) -> i64 {
+inline fn find_slot(active: const bool[16]&, cap: i64) -> i64 {
     for i in cap {
-        if !active[i] { return i; }
+        if !active[(i) & 15] { return i; }
     }
     return -1;
 }

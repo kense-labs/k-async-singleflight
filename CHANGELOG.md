@@ -2,6 +2,14 @@
 
 All notable changes to `k-async-singleflight` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `forget_key`, `is_in_flight`, `waiter_count`, `in_flight_count`, and `reset` to `async_singleflight`.
+
+### Changed
+- Combined key lookup and free-slot search in `join_request` into a single pass.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

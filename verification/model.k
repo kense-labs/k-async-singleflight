@@ -28,4 +28,14 @@ fn main() {
             k += 1;
         }
     }
+    var sf2 = async_singleflight::SingleFlight { cap: 2, .. };
+    var ja = async_singleflight::FlightJoin { .. };
+    let _ = async_singleflight::join_request(sf2, 5, ja);
+    let _ = async_singleflight::join_request(sf2, 5, ja);
+    let ex_ok = async_singleflight::is_in_flight(sf2, 5) && async_singleflight::waiter_count(sf2, 5) == 2
+        && async_singleflight::in_flight_count(sf2) == 1 && async_singleflight::forget_key(sf2, 5)
+        && !async_singleflight::is_in_flight(sf2, 5) && async_singleflight::in_flight_count(sf2) == 0;
+    let _ = async_singleflight::join_request(sf2, 6, ja);
+    async_singleflight::reset(sf2);
+    law(k, true, ex_ok, ex_ok && async_singleflight::in_flight_count(sf2) == 0);
 }

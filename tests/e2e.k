@@ -17,6 +17,12 @@ fn main() {
 
     // 03: complete resolves both waiters and frees slot
     var w: i64 = 0;
+    assert(async_singleflight::is_in_flight(sf, 7) && async_singleflight::waiter_count(sf, 7) == 2 && async_singleflight::in_flight_count(sf) == 2);
     assert(async_singleflight::complete_request(sf, 7, w) == 0 && w == 2 && sf.in_flight == 1);
+    assert(!async_singleflight::is_in_flight(sf, 7) && async_singleflight::waiter_count(sf, 7) == 0);
+    assert(async_singleflight::forget_key(sf, 8) && !async_singleflight::forget_key(sf, 8) && async_singleflight::in_flight_count(sf) == 0);
+    assert(async_singleflight::join_request(sf, 10, j1) == 0 && async_singleflight::in_flight_count(sf) == 1);
+    async_singleflight::reset(sf);
+    assert(async_singleflight::in_flight_count(sf) == 0 && !async_singleflight::is_in_flight(sf, 10));
     print("E2E OK");
 }

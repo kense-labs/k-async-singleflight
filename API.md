@@ -3,8 +3,14 @@
 建议导入名为 `async_singleflight`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-join_request(input, options) -> Result
-singleflight_diagnostic(error) -> Diagnostic
+join_request(sf: SingleFlight&, key: i64, out: FlightJoin&) -> i64
+complete_request(sf: SingleFlight&, key: i64, resolved_waiters: i64&) -> i64
+forget_key(sf: SingleFlight&, key: i64) -> bool
+is_in_flight(sf: SingleFlight&, key: i64) -> bool
+waiter_count(sf: SingleFlight&, key: i64) -> i64
+in_flight_count(sf: SingleFlight&) -> i64
+reset(sf: SingleFlight&)
+singleflight_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

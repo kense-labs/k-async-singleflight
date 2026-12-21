@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_singleflight;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `join_request`, `complete_request`, `forget_key`, `is_in_flight`, `waiter_count`, `in_flight_count`, and `reset`.
 
 ## Verification & Quality Gates
 

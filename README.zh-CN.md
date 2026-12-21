@@ -32,7 +32,7 @@ k audit
 import async_singleflight;
 ```
 
-完整的可运行端到端调用示例（含正常流程、错误诊断与隔离重放）请参见 [`tests/e2e.k`](tests/e2e.k)。
+完整的可运行端到端调用示例（含 `join_request`、`complete_request`、`forget_key`、`is_in_flight`、`waiter_count`、`in_flight_count` 与 `reset`）请参见 [`tests/e2e.k`](tests/e2e.k)。
 
 ## 测试覆盖率与形式化验证
 

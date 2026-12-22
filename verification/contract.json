@@ -4,5 +4,12 @@
   "mutant": [
     "if idx >= 0",
     "if idx > 0"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 9,
+    "prefix": 8,
+    "previousFull": 8,
+    "previousSource": "f8669e9de4bfb4eb579858d92fce9d849e431581",
+    "preservedRowsSha256": "5accfd20c5ef7fd1fcf124d4a35f97e6874000dee092213816f753d53f0bc951"
+  }
 }

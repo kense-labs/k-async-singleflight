@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f8669e9de4bfb4eb579858d92fce9d849e431581`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `0e2860da34b383f15779917c8fc699a45f9e8c45`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为同键并发请求合并器(singleflight)，首个请求者成为执行领导者，同键并发到达者自动合并为等待者，完成后释放槽位。
-- [独立判据及枚举](model.k) 生成 8 个观察值，期望为真的有 4 个，为假的有 4 个。
+- [独立判据及枚举](model.k) 生成 9 个观察值，期望为真的有 5 个，为假的有 4 个。
 - 输入边界为容量 1..2 下对相同键与不同键发起并发加入，核对首槽(slot 0)合并、等待计数与满表拒绝。
-- 契约文件 SHA-256 为 `bc9eb337ab84d945abc43f9849f3442e0ca6c48f4c2ba14b7327f1651c3abe95`。
+- 契约文件 SHA-256 为 `f352e32d5d2b8c3f04ae84a6e000e69e5472a4099a8e4332b1869affc278a31c`。
 
 ## 结果
 
 ```text
-states: 15 generated, 8 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=7 Evaluate=7
-VERDICT: PASS
 states: 17 generated, 9 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=8 Evaluate=8
+VERDICT: PASS
+states: 19 generated, 10 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=9 Evaluate=9
 VERDICT: PASS
 ```
 
